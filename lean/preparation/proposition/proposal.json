@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $t_n$ be the parity of the number of ones in the binary expansion of $n$. The Thue–Morse sequence satisfies $t_0=0$, $t_{2n}=t_n$, and $t_{2n+1}=1-t_n$ for all $n\\in\\mathbb{N}$. A natural number $x$ is evil if $t_x=0$ and odious if $t_x=1$.",
+      "id": "thue-morse-parity-and-classes",
+      "lean_fragment": "  let thueMorse : Nat → Bool :=\n    Nat.binaryRec false fun bit _ parity => bit != parity",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\in\\mathbb{N}$, let $r_9(n)$ count the ordered tuples $(x_1,\\dots,x_9)$ of evil numbers with $\\sum_{i=1}^{9} x_i=n$. Let $s_9(n)$ count the ordered tuples of odious numbers with the same sum.",
+      "id": "ordered-ninefold-representations",
+      "lean_fragment": "  let count (value : Bool) (n : Nat) : Nat :=\n    ((Finset.Nat.antidiagonalTuple 9 n).filter\n      (fun x => ∀ i, thueMorse (x i) = value)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Summands, total indices, and thresholds range over $\\mathbb{N}=\\{0,1,2,\\ldots\\}$. The nine positions are ordered and entries may repeat.",
+      "id": "natural-domain-and-repetitions",
+      "lean_fragment": "  let count (value : Bool) (n : Nat) : Nat :=\n    ((Finset.Nat.antidiagonalTuple 9 n).filter\n      (fun x => ∀ i, thueMorse (x i) = value)).card\n  (∃ N_r : Nat, ∀ n : Nat, N_r ≤ n → count false n < count false (n + 1)) ∧\n  (∃ N_s : Nat, ∀ n : Nat, N_s ≤ n → count true n < count true (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "&\\exists N_r\\in\\mathbb{N}\\ \\forall n\\in\\mathbb{N},\\quad\n  n\\ge N_r \\implies r_9(n)<r_9(n+1),\\\\",
+      "id": "evil-eventual-strict-increase",
+      "lean_fragment": "  (∃ N_r : Nat, ∀ n : Nat, N_r ≤ n → count false n < count false (n + 1)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "&\\exists N_s\\in\\mathbb{N}\\ \\forall n\\in\\mathbb{N},\\quad\n  n\\ge N_s \\implies s_9(n)<s_9(n+1).",
+      "id": "odious-eventual-strict-increase",
+      "lean_fragment": "  (∃ N_s : Nat, ∀ n : Nat, N_s ≤ n → count true n < count true (n + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1f832b616651cdb918eff5eec1eb7228e1e26f05",
+  "reading": {
+    "en": {
+      "contribution": "The target defines both counts on the natural numbers and gives each class its own assertion of eventual strict increase. Each assertion compares consecutive totals from its threshold onward.",
+      "credit": "Jean-Paul Allouche and Jeffrey Shallit record the nine-summand question in the introduction and in Section Four. In the acknowledgments they thank Emmanuel Lesigne for raising the problem and Michel Dekking for discussions.",
+      "motivation": "Ordered representation counts can fluctuate with the total. The question asks whether nine summands give strict increase at every sufficiently large total for each of the two binary digit parity classes.",
+      "statement": "Let $t_n$ be the parity of the number of ones in the binary expansion of $n$. The Thue–Morse sequence satisfies $t_0=0$, $t_{2n}=t_n$, and $t_{2n+1}=1-t_n$ for all $n\\in\\mathbb{N}$. A natural number $x$ is evil if $t_x=0$ and odious if $t_x=1$.\n\nFor each $n\\in\\mathbb{N}$, let $r_9(n)$ count the ordered tuples $(x_1,\\dots,x_9)$ of evil numbers with $\\sum_{i=1}^{9} x_i=n$. Let $s_9(n)$ count the ordered tuples of odious numbers with the same sum.\n\nFor each sequence, determine whether it is eventually strictly increasing. The two affirmative assertions are as follows.\n\n$$\n\\begin{aligned}\n&\\exists N_r\\in\\mathbb{N}\\ \\forall n\\in\\mathbb{N},\\quad\n  n\\ge N_r \\implies r_9(n)<r_9(n+1),\\\\\n&\\exists N_s\\in\\mathbb{N}\\ \\forall n\\in\\mathbb{N},\\quad\n  n\\ge N_s \\implies s_9(n)<s_9(n+1).\n\\end{aligned}\n$$\n\nA negative answer for either sequence requires a failure of its strict inequality at arbitrarily large indices.",
+      "title": "Eventual strict increase of ninefold evil and odious representation counts"
+    },
+    "zh": {
+      "contribution": "冻结目标在自然数上定义两类有序表示数，并分别给出最终严格递增的断言。每类可以选自己的阈值，从阈值本身起比较每对相邻下标。",
+      "credit": "让-保罗·阿卢什和杰弗里·沙利特在论文引言与第四节记载了九项和问题。论文致谢感谢埃马纽埃尔·莱西涅提出问题，并感谢米歇尔·德克金参与讨论。",
+      "motivation": "有序表示数会随总和波动。原题询问采用九个加数时，二进制位和为偶数与为奇数的两类表示数是否各自在所有充分大的总和处逐项严格增加。",
+      "statement": "令 $t_n$ 为 $n$ 的二进制展开中数字 $1$ 的个数的奇偶性。Thue–Morse 序列满足 $t_0=0$，且对所有 $n\\in\\mathbb{N}$ 有 $t_{2n}=t_n$ 和 $t_{2n+1}=1-t_n$。称 $t_x=0$ 的自然数 $x$ 为偶二进制位和整数（evil number），称 $t_x=1$ 的 $x$ 为奇二进制位和整数（odious number）。\n\n对每个 $n\\in\\mathbb{N}$，令 $r_9(n)$ 为满足 $\\sum_{i=1}^{9}x_i=n$ 且各项均为偶二进制位和整数的有序九元组 $(x_1,\\dots,x_9)$ 的个数。令 $s_9(n)$ 为同一总和下各项均为奇二进制位和整数的有序九元组个数。\n\n分别判断两个计数序列是否最终严格递增。两个肯定断言如下。\n\n$$\n\\begin{aligned}\n&\\exists N_r\\in\\mathbb{N}\\ \\forall n\\in\\mathbb{N},\\quad\n  n\\ge N_r \\implies r_9(n)<r_9(n+1),\\\\\n&\\exists N_s\\in\\mathbb{N}\\ \\forall n\\in\\mathbb{N},\\quad\n  n\\ge N_s \\implies s_9(n)<s_9(n+1).\n\\end{aligned}\n$$\n\n若其中一个序列的答案是否定的，则其严格不等式在任意大的下标处仍有反例。",
+      "title": "偶、奇二进制位和整数的九项和表示数是否最终严格递增"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-012112-925A-AlloucheShallitNinefoldEvilOdious",
+  "review_scope": {
+    "boundary_cases": "Zero is evil, so the all-zero tuple contributes at total zero. The odious count at total zero is zero. Each inequality starts at its threshold, inclusively.",
+    "correspondence": {
+      "conclusion": "Each count at an index from its own threshold onward is strictly smaller than its value at the successor index. The target asserts both eventual inequalities together.",
+      "correspondence": "Boolean binary recursion defines digit parity. The natural antidiagonal tuple supplies the nine positions and their total. The two filtered cardinalities provide the values in the strict inequalities.",
+      "definitions": "The source counts ordered tuples of natural numbers with the specified total. Each coordinate has even binary digit sum for the first count and odd binary digit sum for the second.",
+      "hypotheses": "The parity requirement holds at every coordinate of each counted tuple. The eventual comparison applies when the index reaches the natural threshold for the relevant class.",
+      "reviewer": "site-review-Wwftox-IDmv3i4WZb_6slDGfu3Ax3FtMYq9Y79Kvb_E",
+      "scope": "The target covers both parity classes with nine summands. The adjacent paragraph states a separate six-summand conjecture with explicit thresholds.",
+      "source_statement": "The introduction on printed page three and Section Four on printed page ten list nine summands among the then unknown cases of eventual strict increase."
+    },
+    "dependencies": "The Lean definition uses Mathlib binary recursion and finite counting. Printed pages one and two supply the source definitions and pages three and ten supply the nine-summand question.",
+    "domains": "Summands, totals, thresholds and counts are natural numbers with zero included. The nine positions are ordered and their values may repeat.",
+    "nonvacuity": "Each parity class has summands, both counts are defined at every natural total and every natural threshold starts an unbounded tail of indices.",
+    "preparer": "site-publication-1f832b616651cdb918eff5eec1eb7228e1e26f05",
+    "reviewer": "site-review-Wwftox-IDmv3i4WZb_6slDGfu3Ax3FtMYq9Y79Kvb_E",
+    "source_sha256": "62d61a845078da3d9c5fbd2363ab66663649e9482a166539a53468ee3deade08",
+    "target_digest": "6348aa141a0b7426bbd25dd95d0c12f0c86a7db5b6c2bc206aa1a911fd2e9138"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jean-Paul Allouche",
+      "Jeffrey Shallit"
+    ],
+    "locator": "Section 4, printed page 10, the paragraph immediately before Conjecture 12. The introduction repeats the question on printed page 3. The counting conventions are in Section 1, printed pages 1 and 2, including equations (2) and (3).",
+    "path": "README.md",
+    "prior_credit": "Allouche and Shallit record the nine-summand question in the introduction and in Section 4. In the general acknowledgments, they thank Emmanuel Lesigne for raising the problem and Michel Dekking for discussions.",
+    "revision": "1f832b616651cdb918eff5eec1eb7228e1e26f05",
+    "sha256": "62d61a845078da3d9c5fbd2363ab66663649e9482a166539a53468ee3deade08"
+  },
+  "source_digest": "62d61a845078da3d9c5fbd2363ab66663649e9482a166539a53468ee3deade08",
+  "sources": {
+    "README.md": {
+      "sha256": "62d61a845078da3d9c5fbd2363ab66663649e9482a166539a53468ee3deade08"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let thueMorse : Nat → Bool :=\n    Nat.binaryRec false fun bit _ parity => bit != parity\n  let count (value : Bool) (n : Nat) : Nat :=\n    ((Finset.Nat.antidiagonalTuple 9 n).filter\n      (fun x => ∀ i, thueMorse (x i) = value)).card\n  (∃ N_r : Nat, ∀ n : Nat, N_r ≤ n → count false n < count false (n + 1)) ∧\n  (∃ N_s : Nat, ∀ n : Nat, N_s ≤ n → count true n < count true (n + 1))\n",
+    "state": "preparing",
+    "target_digest": "6348aa141a0b7426bbd25dd95d0c12f0c86a7db5b6c2bc206aa1a911fd2e9138"
+  },
+  "target_id": "proposition"
+}
