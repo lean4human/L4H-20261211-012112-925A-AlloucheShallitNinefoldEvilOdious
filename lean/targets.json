@@ -24,6 +24,30 @@
           "value": "九项和情形分别询问两类二进制位和奇偶性的有序表示数，是否从各自的某个起始下标起都随总和逐项严格增加。两个起始下标可以不同。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is evil, so the all-zero tuple contributes at total zero. The odious count at total zero is zero. Each inequality starts at its threshold, inclusively.",
+        "correspondence": {
+          "conclusion": "Each count at an index from its own threshold onward is strictly smaller than its value at the successor index. The target asserts both eventual inequalities together.",
+          "correspondence": "Boolean binary recursion defines digit parity. The natural antidiagonal tuple supplies the nine positions and their total. The two filtered cardinalities provide the values in the strict inequalities.",
+          "definitions": "The source counts ordered tuples of natural numbers with the specified total. Each coordinate has even binary digit sum for the first count and odd binary digit sum for the second.",
+          "hypotheses": "The parity requirement holds at every coordinate of each counted tuple. The eventual comparison applies when the index reaches the natural threshold for the relevant class.",
+          "reviewer": "site-review-Wwftox-IDmv3i4WZb_6slDGfu3Ax3FtMYq9Y79Kvb_E",
+          "scope": "The target covers both parity classes with nine summands. The adjacent paragraph states a separate six-summand conjecture with explicit thresholds.",
+          "source_statement": "The introduction on printed page three and Section Four on printed page ten list nine summands among the then unknown cases of eventual strict increase."
+        },
+        "dependencies": "The Lean definition uses Mathlib binary recursion and finite counting. Printed pages one and two supply the source definitions and pages three and ten supply the nine-summand question.",
+        "domains": "Summands, totals, thresholds and counts are natural numbers with zero included. The nine positions are ordered and their values may repeat.",
+        "evidence": {
+          "audit_sha256": "cab486e0716ac5db3fb4c02e21291f59053b426ec2b42d15118b7b33b6b07e58",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3dd1487739cab292f0bcd24dfc8b41ebb12841c6d445504514a9192b70039e04"
+        },
+        "nonvacuity": "Each parity class has summands, both counts are defined at every natural total and every natural threshold starts an unbounded tail of indices.",
+        "preparer": "site-publication-1f832b616651cdb918eff5eec1eb7228e1e26f05",
+        "reviewer": "site-review-Wwftox-IDmv3i4WZb_6slDGfu3Ax3FtMYq9Y79Kvb_E",
+        "source_sha256": "62d61a845078da3d9c5fbd2363ab66663649e9482a166539a53468ee3deade08",
+        "target_digest": "6348aa141a0b7426bbd25dd95d0c12f0c86a7db5b6c2bc206aa1a911fd2e9138"
+      },
       "source": {
         "authors": [
           "Jean-Paul Allouche",
@@ -35,7 +59,7 @@
         "revision": "1f832b616651cdb918eff5eec1eb7228e1e26f05",
         "sha256": "62d61a845078da3d9c5fbd2363ab66663649e9482a166539a53468ee3deade08"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6348aa141a0b7426bbd25dd95d0c12f0c86a7db5b6c2bc206aa1a911fd2e9138"
     }
   }
