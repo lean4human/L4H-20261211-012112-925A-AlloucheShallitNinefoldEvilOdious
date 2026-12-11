@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The initial false value at zero makes zero evil. At index one the appended one flips false to true.",
+      "clause": "thue-morse-parity-and-classes",
+      "conclusion": "False selects the evil numbers with even binary digit sum. True selects the odious numbers with odd binary digit sum.",
+      "definitions": "The Boolean inequality takes the exclusive or of the new bit and the previous parity. Appending zero preserves parity and appending one flips it.",
+      "dependencies": "Mathlib supplies natural binary recursion and Boolean comparison. The parity function is local to the target.",
+      "hypotheses": "Indices are natural numbers including zero. A coordinate belongs to its selected class exactly when it has the required parity.",
+      "nonvacuity": "Both classes contain summands. Zero has even digit sum and one has odd digit sum.",
+      "quantifiers": "The recurrence specifies a parity value for every natural index. Each coordinate of a counted tuple must have the chosen parity.",
+      "scope_and_credit": "Allouche and Shallit give the recurrence and both class definitions on printed page two of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At total zero, the all-zero tuple passes the evil filter. The odious filter returns an empty set at that total.",
+      "clause": "ordered-ninefold-representations",
+      "conclusion": "Filtering for false gives the evil representation count. Filtering for true gives the odious representation count at the same total.",
+      "definitions": "The natural antidiagonal tuple finset enumerates ordered tuples of length nine with the specified sum. Finite filtering and cardinality produce the counts.",
+      "dependencies": "Mathlib supplies the natural tuple antidiagonal, finite filtering and cardinality. The filter uses the local parity definition.",
+      "hypotheses": "Every coordinate must be a natural number in the selected parity class, and the sum must equal the total. Coordinates can repeat.",
+      "nonvacuity": "An empty filter has cardinality zero. The tuple of nine ones also gives an example in the odious class at total nine.",
+      "quantifiers": "For each natural total, the filter checks the same digit parity requirement at every one of the nine positions.",
+      "scope_and_credit": "This is the nine-position instance of the ordered representation counts in equations two and three on printed page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is an allowed summand, total and threshold. The nine zero coordinates in the all-zero tuple illustrate repetitions.",
+      "clause": "natural-domain-and-repetitions",
+      "conclusion": "The construction gives a natural count for every total. The eventual comparisons use the same count at each pair of consecutive totals.",
+      "definitions": "The tuple has natural coordinates, and the finite cardinality is a natural number. Different positions may have equal values.",
+      "dependencies": "The natural domain appears in the antidiagonal tuple, the count type and the explicit natural quantifiers in both tail clauses.",
+      "hypotheses": "The natural summands have the given total and prescribed parity. The threshold premise includes equality with the threshold.",
+      "nonvacuity": "For every natural threshold the permitted indices are unbounded. The counts remain defined at totals with no representations.",
+      "quantifiers": "Summands, totals and both thresholds are natural numbers. Each eventual assertion quantifies every index at least its own threshold.",
+      "scope_and_credit": "Printed page one includes zero in the natural numbers. Page two counts indexed tuples with repetitions permitted by its definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality is required at the threshold itself. A tie or decrease can occur at an earlier total.",
+      "clause": "evil-eventual-strict-increase",
+      "conclusion": "The evil count at the current index is strictly smaller than the evil count at its successor.",
+      "definitions": "The false argument selects even digit parity in the cardinality of the ordered nine-summand representations.",
+      "dependencies": "This conjunct uses the local false-filtered count, the natural order and the natural successor operation.",
+      "hypotheses": "The evil threshold is at most the current index. The counts at both totals use the same false filter and the same tuple length.",
+      "nonvacuity": "Every threshold has an unbounded tail and a successor at each index. Arbitrarily late ties or decreases refute this assertion.",
+      "quantifiers": "There exists a natural threshold for the evil count such that every natural index at least that threshold satisfies the strict comparison.",
+      "scope_and_credit": "The nine-summand question before Conjecture Twelve covers the evil count alongside the odious count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality is required at the threshold itself. Totals with zero odious representations remain in the natural domain.",
+      "clause": "odious-eventual-strict-increase",
+      "conclusion": "The odious count at the current index is strictly smaller than the odious count at its successor.",
+      "definitions": "The true argument selects odd digit parity in the cardinality of the ordered nine-summand representations.",
+      "dependencies": "This conjunct uses the local true-filtered count, the natural order and the natural successor operation.",
+      "hypotheses": "The odious threshold is at most the current index. The second conjunct quantifies its threshold separately.",
+      "nonvacuity": "Every threshold has an unbounded tail and a successor at each index. Arbitrarily late ties or decreases refute this assertion.",
+      "quantifiers": "There exists a natural threshold for the odious count such that every natural index at least that threshold satisfies the strict comparison.",
+      "scope_and_credit": "The nine-summand question before Conjecture Twelve covers the odious count alongside the evil count.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3dd1487739cab292f0bcd24dfc8b41ebb12841c6d445504514a9192b70039e04",
+  "repository": "lean4human/L4H-20261211-012112-925A-AlloucheShallitNinefoldEvilOdious",
+  "reviewer_operation": "site-review-Wwftox-IDmv3i4WZb_6slDGfu3Ax3FtMYq9Y79Kvb_E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original paper includes zero among the natural numbers, separates the two binary digit parity classes and gives both ordered tuple counts in equations two and three. The introduction and the paragraph preceding Conjecture Twelve both list nine summands in the question about eventual strict increase. The target gives both counts and requires their adjacent strict inequalities across all natural indices from separate thresholds. Transitivity gives strict increase throughout each tail. The negation of the conjunction requires at least one class to have a tie or decrease at or beyond every proposed threshold. The numerical bounds in Conjecture Twelve concern six summands. The acknowledgments on printed page thirteen credit Emmanuel Lesigne for raising the problem and Michel Dekking for discussions.",
+  "source_digest": "62d61a845078da3d9c5fbd2363ab66663649e9482a166539a53468ee3deade08",
+  "target_id": "proposition"
+}
